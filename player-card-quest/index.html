@@ -660,7 +660,8 @@ function renderCal(){
     if(k===TODAYK) div.classList.add("today");
     div.innerHTML="<span>"+dd+"</span>"+(r&&r.match?'<span class="mk">⚽</span>':"")+(r&&r.pt?'<span class="pt">'+r.pt+"pt</span>":"");
     div.style.cursor="pointer";
-    div.addEventListener("click",function(){ selDay=k; renderDayDetail(); renderDayEditBtn(); });
+    div.setAttribute("data-k",k);
+    div.addEventListener("click",function(){ selDay=this.getAttribute("data-k"); renderDayDetail(); renderDayEditBtn(); });
     cal.appendChild(div);
   }
 }
