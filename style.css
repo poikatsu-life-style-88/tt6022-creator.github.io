@@ -92,3 +92,28 @@ figure.lead { margin: 20px 0; }
 figure.lead img { width: 100%; border-radius: 12px; display: block; }
 figure.lead figcaption { font-size: 12px; color: var(--muted); margin-top: 6px; }
 .note { font-size: 12px; color: var(--muted); }
+
+.conclusion {
+  background: var(--accent-soft); border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px 18px; margin: 0 0 20px;
+}
+.conclusion p { margin: 0; }
+.conclusion .conclusion-title { font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+.toc {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px 18px; margin: 20px 0;
+}
+.toc .toc-title { font-weight: 700; color: var(--accent); margin: 0 0 6px; }
+.toc ol { margin: 0; padding-left: 22px; }
+.toc li { margin: 2px 0; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.related { border-top: 2px solid var(--accent-soft); margin-top: 32px; padding-top: 4px; }
+.related ul { padding-left: 22px; }
+.related li { margin: 6px 0; }
+.profile {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 20px 24px;
+}
+.profile p { margin: 0 0 10px; }
+.profile p:last-child { margin-bottom: 0; }

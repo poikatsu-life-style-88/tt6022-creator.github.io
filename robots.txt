@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://poikatsu-life-style-88.github.io/tt6022-creator.github.io/sitemap.xml
