@@ -382,11 +382,13 @@ try {
     state.photo = DEFAULT_PHOTO;
   }
 } catch(e) {}
+var syncReady=false;
 function saveState(){ try { localStorage.setItem(LSKEY, JSON.stringify(state)); } catch(e) {} syncUpload(); }
 var SYNC_URL = "https://script.google.com/macros/s/AKfycby69qezcvZHZNUQew4Ou_kcsK9nrV5jJ9Kr3h1fiwLohuPZ7FWvmCAJ-ZaiEsiePfXtGQ/exec";
 var SYNC_KEY = "pcq-takeru-8f42";
 var syncTimer = null;
 function syncUpload(){
+  if(!syncReady) return;
   if(!SYNC_URL || SYNC_URL.indexOf("__") === 0) return;
   if(syncTimer) clearTimeout(syncTimer);
   syncTimer = setTimeout(function(){
@@ -398,6 +400,35 @@ function syncUpload(){
   }, 1500);
 }
 
+function tryRestoreFromSync(){
+  var done=false;
+  var finish=function(ok){ if(done) return; done=true; if(ok){ syncReady=true; } };
+  var cbName="pcqRestore"+Date.now();
+  var to=setTimeout(function(){ finish(false); }, 6000);
+  window[cbName]=function(d){
+    clearTimeout(to);
+    try{
+      var nearEmpty = state.totalPt<=60 && Object.keys(state.days).length<=1;
+      if(d && d.state && (d.state.totalPt||0) > state.totalPt && nearEmpty){
+        var ps=d.state, keepPhoto=state.photo;
+        state.name=ps.name||state.name; state.totalPt=ps.totalPt||0;
+        state.days=ps.days||{}; state.measures=ps.measures||[]; state.target=ps.target||0;
+        state.stars=ps.stars||0; state.items=ps.items||[]; state.emblem=ps.emblem||"";
+        state.chestWeek=ps.chestWeek||""; state.weekClearedEver=!!ps.weekClearedEver;
+        ABILITIES.forEach(function(a){ state.ab[a.id]=(ps.ab&&ps.ab[a.id])||0; });
+        state.photo=keepPhoto||DEFAULT_PHOTO;
+        finish(true); saveState(); renderAll();
+        toast("記録を復元したよ！");
+        return;
+      }
+    }catch(e){}
+    finish(true);
+  };
+  var sc=document.createElement("script");
+  sc.src=SYNC_URL+"?callback="+cbName;
+  sc.onerror=function(){ clearTimeout(to); finish(false); };
+  document.head.appendChild(sc);
+}
 function tierOf(pt){ var t=TIERS[0]; TIERS.forEach(function(x){ if(pt>=x.min) t=x; }); return t; }
 function levelOf(pt){ return Math.floor(pt/100)+1; }
 function rarityOf(pt){ if(pt>=8000)return{name:"LEGEND",cls:"rar-legend"}; if(pt>=5000)return{name:"UR",cls:"rar-ur"}; if(pt>=3000)return{name:"SSR",cls:"rar-ssr"}; if(pt>=1500)return{name:"SR",cls:"rar-sr"}; if(pt>=500)return{name:"R",cls:"rar-r"}; return{name:"",cls:""}; }
@@ -775,6 +806,7 @@ function renderShop(){
   });
 }
 function renderAll(){ renderStats(); renderCard(); renderQuests(); renderMatch(); renderNote(); renderEditBanner(); renderWeek(); renderCal(); renderDayDetail(); renderDayEditBtn(); renderBadges(); renderMeasures(); renderShop(); saveState(); }
+tryRestoreFromSync();
 renderAll();
 })();
 </script>
