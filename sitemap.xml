@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kominkakurashi.com/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://kominkakurashi.com/about.html</loc>
@@ -99,5 +99,9 @@
   <url>
     <loc>https://kominkakurashi.com/articles/mushi-ikimono-taisaku.html</loc>
     <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kominkakurashi.com/articles/toketsu-boushi-obi-makikata.html</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
 </urlset>
