@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kominkakurashi.com/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://kominkakurashi.com/about.html</loc>
@@ -111,5 +111,9 @@
   <url>
     <loc>https://kominkakurashi.com/articles/danbou-cost-hikaku.html</loc>
     <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://kominkakurashi.com/articles/yukikaki-koshi.html</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
 </urlset>
